@@ -3,6 +3,7 @@ import discord
 from discord.ext import commands
 from dotenv import load_dotenv
 import json
+import whois
 import ioc_enrichment
 
 
@@ -42,6 +43,14 @@ async def vtotal_enrich_ipaddress(ctx, ip_address:str):
     await ctx.send(f"Scanning the following hash: {ip_address}")
     results =  ioc_enrichment.enrich_ip_address(ip_address)
     formatted_json =  json.dumps(results, indent=4)
+    message = f"```json\n{formatted_json}\n```"
+    await ctx.send(message)
+
+@bot.command(name="whois")
+async def whois_lookup(ctx, domain:str):
+    await ctx.send(f"Looking up WHOIS for: {domain}")
+    w = ioc_enrichment.whois_lookup(domain)
+    formatted_json = json.dumps(w, indent=4)
     message = f"```json\n{formatted_json}\n```"
     await ctx.send(message)
 

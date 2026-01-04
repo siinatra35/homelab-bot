@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 import requests
 import json
 import os
+import whois
 
 load_dotenv()
 
@@ -85,3 +86,10 @@ def enrich_ip_address(ip_address):
         return {" message": f"No results found for {ip_address}"}
     else:
         return "Error Occurred Unable to Enrich IP Address"
+    
+def whois_lookup(domain):
+    try:
+        w = whois.whois(domain)
+        return json.loads(str(w))
+    except Exception as e:
+        return {"Error Unable to run whois command": str(e)}
