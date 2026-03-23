@@ -1,0 +1,5 @@
+discord.py
+python-dotenv
+proxmoxer
+requests
+python-whois
